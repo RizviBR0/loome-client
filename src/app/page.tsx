@@ -267,38 +267,24 @@ export default async function HomePage() {
             title="Meet the people adding shape to the room."
             description="Follow the designers sharing the process as generously as the polished final piece."
           />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="project-grid">
             {featuredDesigners.map((designer) => (
-              <article key={designer.handle} className="loome-card profile p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <Image
-                    src={designer.avatar}
-                    alt={designer.creator}
-                    width={68}
-                    height={68}
-                    className="h-[68px] w-[68px] rounded-full object-cover"
-                  />
-                  <Link
-                    href={`/explore?search=${encodeURIComponent(designer.creator)}`}
-                    className="profile-link"
-                  >
-                    View work
-                  </Link>
+              <Link
+                key={designer.handle}
+                href={`/explore?search=${encodeURIComponent(designer.creator)}`}
+                className="gallery-card creator-card"
+              >
+                <div className="creator-top">
+                  <Image src={designer.avatar} alt="" width={72} height={72} />
+                  <span>View work <ArrowUpRight size={16} /></span>
                 </div>
-                <h3 className="mt-6 text-lg font-bold tracking-tight text-[#12111a]">
-                  {designer.creator}
-                </h3>
-                <p className="mt-1 text-xs font-bold text-neutral-700">
-                  {designer.category} creator
-                </p>
-                <p className="mt-4 text-sm leading-6 text-slate-500">
-                  Shared “{designer.title}” using {designer.tool}.
-                </p>
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100/60 pt-4 text-[11px] font-bold text-neutral-600">
-                  <span>@{designer.handle}</span>
-                  <span>{designer.likes} appreciations</span>
+                <div className="gallery-copy">
+                  <h3>{designer.creator}</h3>
+                  <p>@{designer.handle} · {designer.category}</p>
+                  <p>Shared “{designer.title}” using {designer.tool}.</p>
+                  <div className="gallery-byline">{designer.likes} appreciations</div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
           {!featuredDesigners.length && <p className="text-center text-sm font-semibold text-slate-500">Creator profiles will appear here after the first projects are published.</p>}
