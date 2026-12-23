@@ -192,7 +192,7 @@ export default async function HomePage() {
             title="Fresh work, held in a good light."
             description="A considered edit of recent projects from creators building things worth coming back to."
           />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="project-grid">
             {designs.slice(0, 3).map((design) => (
               <DesignCard key={design.slug} design={design} />
             ))}
