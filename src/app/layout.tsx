@@ -13,7 +13,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Loome — Share work. Discover ideas.",
+  title: "Loome",
   description: "A thoughtful home for design process and possibility.",
 };
 
