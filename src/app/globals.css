@@ -1548,3 +1548,205 @@ a {
     opacity: 0.4;
   }
 }
+
+/* Homepage below the hero */
+.landing-band {
+  --hero-unit: clamp(1.25px, .1vw, 1.55px);
+  padding-block: clamp(48px, 6vw, 104px);
+  color: #171717;
+  letter-spacing: -.011em;
+  font-feature-settings: "ss11" 1, "calt" 0, "liga" 0;
+}
+.landing-band:nth-child(even), .landing-preview, .landing-end {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.landing-band:nth-child(even)::before, .landing-preview::before, .landing-end::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -15%;
+  background: url("/images/loome-hero-gradient.png") center / cover;
+  filter: blur(clamp(44px, 6vw, 100px));
+  opacity: .32;
+  mask-image: linear-gradient(transparent 12%, black 50%, transparent 88%);
+}
+.landing-band:nth-child(4n)::before { transform: scaleX(-1); }
+.landing-preview::before, .landing-end::before {
+  mask-image: linear-gradient(transparent 10%, black 70%);
+  opacity: .7;
+}
+.landing-heading {
+  max-width: 44rem;
+  margin: 0 auto clamp(32px, 4vw, 56px);
+  text-align: center;
+  text-wrap: balance;
+}
+.landing-heading .loome-hero-pill {
+  background: #ffffff80;
+  box-shadow: inset 0 1px 1px white, 0 1px 5px #24123a14;
+}
+.landing-heading h2 {
+  margin-block: 18px 16px;
+  font-size: clamp(32px, 3.85vw, 58px);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  color: #050505;
+}
+.landing-heading h2 + p {
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: clamp(15px, 1.24vw, 18px);
+  line-height: 1.55;
+}
+.landing-stats, .landing-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+}
+.landing-stats {
+  padding: 36px 0;
+  border: 1px solid white;
+  background: #ffffff69;
+  border-radius: 32px;
+  box-shadow: 0 12px 40px #3424500d;
+}
+.landing-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 6px;
+}
+.landing-stats div + div { border-left: 1px solid #1717171a; }
+.landing-stats dd {
+  font: 600 clamp(36px, 4.8vw, 72px)/1.1 var(--font-heading);
+  letter-spacing: -.05em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.landing-stats dt::first-letter { text-transform: uppercase; }
+.landing-band .loome-card, .landing-band .loome-faq-item, .landing-topic {
+  border: 1px solid #ffffffed;
+  background: #ffffffa6;
+  box-shadow: 0 1px 4px #1717170d, 0 12px 36px #482c610d;
+}
+.landing-band .loome-card:hover { transform: none; }
+.landing-band h3 {
+  font-weight: 600;
+  letter-spacing: -.03em;
+  color: #101010;
+  overflow-wrap: anywhere;
+}
+.landing-band .loome-card p, .landing-band .loome-faq-item p { color: #48464d; }
+.landing-topics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.landing-topic, .profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 12px;
+  font-weight: 500;
+  border-radius: 100px;
+  transition: background .2s, box-shadow .2s;
+}
+.profile-link {
+  background: #ffffff94;
+  border: 1px solid #17171718;
+  font-size: 14px;
+  padding: 10px 16px;
+}
+.landing-topic:hover, .profile-link:hover {
+  background: white;
+  box-shadow: 0 4px 18px #3519391c;
+}
+.topic-icon, .step-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.landing-steps { gap: 36px; }
+.step-icon {
+  margin: 0 auto 20px;
+  width: 62px;
+  height: 62px;
+  background: #ffe5f0;
+  box-shadow: inset 0 2px 3px white, 0 4px 16px #251b4112;
+}
+.landing-steps li:nth-child(2) .step-icon { background: #e8e4ff; }
+.landing-steps li:last-child .step-icon { background: #e5f4ff; }
+.landing-steps h3, .landing-principles h3 { font-size: 21px; }
+.landing-steps p, .landing-principles p {
+  margin-top: 8px;
+  color: #48464d;
+  line-height: 1.6;
+}
+.landing-steps p { max-width: 32ch; margin-inline: auto; }
+.landing-preview {
+  border-radius: 36px;
+  padding: clamp(24px, 5vw, 72px);
+}
+.landing-split {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 100px);
+}
+.landing-split.items-start { align-items: start; }
+.landing-split .landing-heading {
+  margin: 0;
+  text-align: left;
+}
+.landing-split h2 { font-size: clamp(32px, 3.4vw, 50px); }
+.landing-principles li {
+  display: flex;
+  gap: 18px;
+  padding-block: 22px;
+}
+.landing-principles li + li { border-top: 1px solid #17171718; }
+.landing-principles svg {
+  flex: none;
+  margin-top: 4px;
+  background: #fff9;
+  border-radius: 50%;
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+}
+.landing-band .loome-faq-item button {
+  font-weight: 500;
+  font-size: 16px;
+  color: #171717;
+}
+.landing-end {
+  padding: clamp(70px, 10vw, 160px) 20px;
+  text-align: center;
+  border-radius: 0;
+}
+.landing-end .landing-heading { margin-bottom: 28px; }
+.landing + .loome-footer { margin-top: 0; }
+@media (max-width: 1023px) {
+  .landing-topics { grid-template-columns: repeat(2, 1fr); }
+  .landing-split { grid-template-columns: 1fr; }
+  .landing-split .landing-heading { margin-inline: auto; text-align: center; }
+  .landing-preview .loome-hero-primary-action { display: flex; width: fit-content; margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .landing-steps, .landing-stats { grid-template-columns: 1fr; }
+  .landing-stats { padding: 0 24px; }
+  .landing-stats div { padding: 20px 0; }
+  .landing-stats div + div { border-left: 0; border-top: 1px solid #1717171a; }
+  .landing-topics { gap: 10px; }
+  .landing-topic { font-size: 14px; padding: 8px; gap: 6px; }
+  .topic-icon { width: 30px; height: 30px; flex: none; }
+}
+@media (max-width: 459px) {
+  .landing-topics { grid-template-columns: 1fr; }
+  .landing-topic { padding-right: 18px; gap: 12px; }
+}
