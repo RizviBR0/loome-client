@@ -385,31 +385,23 @@ export default async function HomePage() {
             title="A few things worth keeping close."
             description="Read notes, save prompts, and return when the work needs another point of view."
           />
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="project-grid">
             {resources.map((resource) => (
               <Link
                 href={resource.href}
                 key={resource.title}
-                className="loome-card group overflow-hidden"
+                className="gallery-card"
               >
-                <Image
-                  src={resource.image}
-                  alt={resource.title}
-                  width={900}
-                  height={500}
-                  className="aspect-[1.65] w-full object-cover transition duration-500 group-hover:scale-[1.035]"
-                />
-                <div className="p-5">
-                  <div className="flex items-center justify-between text-[10px] font-medium text-neutral-700">
+                <div className="gallery-art aspect-[1.65]">
+                  <Image src={resource.image} alt="" width={900} height={550} />
+                  <span className="gallery-arrow"><ArrowUpRight size={19} /></span>
+                </div>
+                <div className="gallery-copy">
+                  <div className="flex justify-between text-sm text-neutral-600">
                     <span>{resource.type}</span>
-                    <span className="text-neutral-600">{resource.readTime}</span>
+                    <span>{resource.readTime}</span>
                   </div>
-                  <h3 className="mt-4 text-base font-bold leading-6 tracking-tight text-slate-900">
-                    {resource.title}
-                  </h3>
-                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-slate-500 transition group-hover:text-neutral-700">
-                    Open page <ArrowUpRight size={14} />
-                  </span>
+                  <h3 className="mt-3">{resource.title}</h3>
                 </div>
               </Link>
             ))}
